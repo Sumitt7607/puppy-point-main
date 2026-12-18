@@ -38,6 +38,7 @@
   --color-whatsapp: var(--whatsapp);
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "Fraunces", Georgia, serif;
   --shadow-glow: 0 20px 50px -12px color-mix(in srgb, var(--bb-blue) 35%, transparent);
   --shadow-soft: 0 14px 35px -12px color-mix(in srgb, #233446 12%, transparent);
   --shadow-polaroid: 0 20px 45px -10px rgba(0, 0, 0, 0.22), 0 5px 15px -3px rgba(0, 0, 0, 0.1);
@@ -46,30 +47,30 @@
 
 :root {
   --radius: 1rem;
-  --background: #f8fafc;
-  --foreground: #1e293b;
+  --background: #fffbf5;
+  --foreground: #0f2942;
   --card: #ffffff;
-  --card-foreground: #1e293b;
+  --card-foreground: #0f2942;
   --popover: #ffffff;
-  --popover-foreground: #1e293b;
-  --primary: #4789b2;
+  --popover-foreground: #0f2942;
+  --primary: #0f2942;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #334155;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #fffbeb;
+  --secondary: #fdf3e4;
+  --secondary-foreground: #163a5f;
+  --muted: #faf0e1;
+  --muted-foreground: #4a6278;
+  --accent: #fef3c7;
   --accent-foreground: #92400e;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #4789b2;
-  --bb-blue: #4789b2;
-  --bb-blue-dark: #376f92;
-  --bb-navy: #3f556d;
-  --bb-gold: #ffc107;
-  --bb-gold-soft: #fef3c7;
+  --border: #ecdcc5;
+  --input: #ecdcc5;
+  --ring: #e88d34;
+  --bb-blue: #0f2942;
+  --bb-blue-dark: #091b2d;
+  --bb-navy: #163a5f;
+  --bb-gold: #e88d34;
+  --bb-gold-soft: #fef0db;
   --whatsapp: #25D366;
 }
 
@@ -103,28 +104,28 @@
 }
 
 @utility glass-bb {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 251, 245, 0.92);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(71, 137, 178, 0.18);
-  box-shadow: 0 10px 30px -10px rgba(71, 137, 178, 0.12);
+  border: 1px solid rgba(232, 141, 52, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(15, 41, 66, 0.14);
 }
 
 @utility glass-bb-dark {
-  background: rgba(63, 85, 109, 0.95);
+  background: rgba(15, 41, 66, 0.95);
   backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(246, 173, 85, 0.22);
   color: #ffffff;
 }
 
 @utility text-gradient-bb {
-  background: linear-gradient(135deg, #4789b2 0%, #295775 100%);
+  background: linear-gradient(135deg, #0f2942 0%, #1e4b75 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility text-gradient-gold {
-  background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #b45309 100%);
+  background: linear-gradient(135deg, #c96f1b 0%, #e88d34 50%, #f6ad55 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -132,21 +133,53 @@
 
 @utility bg-barking-hero {
   background:
-    radial-gradient(ellipse 90% 70% at 90% 20%, rgba(71, 137, 178, 0.14), transparent 60%),
-    radial-gradient(ellipse 80% 60% at 10% 80%, rgba(254, 243, 199, 0.8), transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #eff6fa 100%);
+    radial-gradient(ellipse 75% 60% at 85% 20%, rgba(232, 141, 52, 0.24), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 15% 85%, rgba(246, 173, 85, 0.16), transparent 60%),
+    linear-gradient(135deg, #091b2d 0%, #0f2942 52%, #163a5f 100%);
+}
+
+@utility font-editorial {
+  font-family: var(--font-editorial);
+}
+
+@utility card-luxury {
+  background: #ffffff;
+  border: 1px solid rgba(236, 220, 197, 0.9);
+  box-shadow: 0 12px 32px -12px rgba(15, 41, 66, 0.1);
 }
 
 @utility badge-bb-gold {
-  background: #fffbeb;
-  border: 1px solid #fde68a;
+  background: #fef3c7;
+  border: 1px solid #f6ad55;
   color: #92400e;
 }
 
 @utility badge-bb-blue {
-  background: rgba(71, 137, 178, 0.1);
-  border: 1px solid rgba(71, 137, 178, 0.25);
-  color: #4789b2;
+  background: rgba(15, 41, 66, 0.08);
+  border: 1px solid rgba(15, 41, 66, 0.22);
+  color: #0f2942;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(105vh) translateX(24px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  animation: snowfall linear infinite;
+  will-change: transform, opacity;
 }
 
 

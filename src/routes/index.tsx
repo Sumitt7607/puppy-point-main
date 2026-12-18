@@ -17,6 +17,9 @@ import {
   CheckCircle2,
   MapPin,
   Mail,
+  Snowflake,
+  Gift,
+  ArrowRight,
 } from "lucide-react";
 import heroPuppy from "@/assets/hero-puppy.jpg";
 import logoImg from "@/assets/logo.png";
@@ -83,6 +86,11 @@ export const Route = createFileRoute("/")({
 const PHONE = "+919555544416";
 const PHONE_DISPLAY = "+91 95555 44416";
 const WA = "https://wa.me/919555544416";
+
+function getBreedWhatsAppUrl(breedName: string) {
+  const text = `Hi Puppy Palace! 🐾 I'm interested in the ${breedName} puppy. Please share price, photos/videos & availability.`;
+  return `${WA}?text=${encodeURIComponent(text)}`;
+}
 
 const breeds = [
   {
@@ -517,6 +525,100 @@ function JsonLdSchemas() {
   );
 }
 
+/* ---- Subtle Christmas Snowfall ---- */
+const SNOWFLAKES = [
+  { left: "6%", size: 12, duration: 14, delay: 0, opacity: 0.45 },
+  { left: "14%", size: 9, duration: 18, delay: 3, opacity: 0.35 },
+  { left: "24%", size: 14, duration: 16, delay: 6, opacity: 0.4 },
+  { left: "35%", size: 10, duration: 20, delay: 2, opacity: 0.3 },
+  { left: "46%", size: 13, duration: 15, delay: 5, opacity: 0.4 },
+  { left: "58%", size: 9, duration: 19, delay: 1, opacity: 0.35 },
+  { left: "69%", size: 15, duration: 17, delay: 4, opacity: 0.45 },
+  { left: "79%", size: 10, duration: 21, delay: 7, opacity: 0.3 },
+  { left: "89%", size: 13, duration: 15, delay: 2.5, opacity: 0.4 },
+  { left: "95%", size: 11, duration: 18, delay: 5.5, opacity: 0.35 },
+];
+
+function ChristmasSnowfall() {
+  const prefersReducedMotion = useReducedMotion();
+  if (prefersReducedMotion) return null;
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
+      {SNOWFLAKES.map((flake, idx) => (
+        <div
+          key={idx}
+          className="snowflake-particle absolute -top-6 text-[#e88d34]/50 drop-shadow-[0_1px_2px_rgba(15,41,66,0.2)]"
+          style={{
+            left: flake.left,
+            animationDuration: `${flake.duration}s`,
+            animationDelay: `${flake.delay}s`,
+            opacity: flake.opacity,
+          }}
+        >
+          <Snowflake style={{ width: flake.size, height: flake.size }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ChristmasLights() {
+  const bulbs = [
+    "#ef4444", "#f6ad55", "#22c55e", "#fde68a",
+    "#ef4444", "#f6ad55", "#22c55e", "#fde68a",
+    "#ef4444", "#f6ad55", "#22c55e", "#fde68a",
+    "#ef4444", "#f6ad55", "#22c55e", "#fde68a",
+  ];
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute top-0 inset-x-0 z-20 flex justify-around px-2 overflow-hidden">
+      {bulbs.map((color, idx) => (
+        <div key={idx} className="flex flex-col items-center">
+          <div className="h-2.5 w-[1.5px] bg-white/30" />
+          <div
+            className="h-2.5 w-2 rounded-full animate-pulse"
+            style={{
+              backgroundColor: color,
+              boxShadow: `0 0 10px ${color}`,
+              animationDelay: `${(idx % 4) * 0.4}s`,
+            }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SantaClausIllustration({ className = "h-20 w-20" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      {/* Hat */}
+      <path d="M28 50C32 22 58 14 82 24C92 28 98 38 96 46L28 50Z" fill="#DC2626" />
+      <circle cx="96" cy="46" r="8" fill="#FFFFFF" />
+      {/* Hat Trim */}
+      <rect x="24" y="45" width="66" height="12" rx="6" fill="#FFFFFF" />
+      {/* Face */}
+      <circle cx="57" cy="64" r="21" fill="#FDE0C6" />
+      {/* Rosy Cheeks */}
+      <circle cx="44" cy="68" r="4" fill="#FCA5A5" opacity="0.7" />
+      <circle cx="70" cy="68" r="4" fill="#FCA5A5" opacity="0.7" />
+      {/* Eyes */}
+      <circle cx="49" cy="61" r="2.6" fill="#0F2942" />
+      <circle cx="65" cy="61" r="2.6" fill="#0F2942" />
+      {/* Nose */}
+      <circle cx="57" cy="66" r="3.5" fill="#EF4444" />
+      {/* Beard */}
+      <path d="M34 68C34 86 44 102 57 102C70 102 80 86 80 68C73 74 65 74 57 74C49 74 41 74 34 68Z" fill="#FFFFFF" />
+      {/* Mustache */}
+      <path d="M43 70C47 66 53 67 57 70C61 67 67 66 71 70C67 74 61 74 57 72C53 74 47 74 43 70Z" fill="#F8FAFC" />
+      {/* Gift Box Accent */}
+      <rect x="82" y="76" width="24" height="22" rx="4" fill="#E88D34" />
+      <rect x="92" y="76" width="4" height="22" fill="#DC2626" />
+      <rect x="82" y="85" width="24" height="4" fill="#DC2626" />
+    </svg>
+  );
+}
+
 /* ---- FAQ Section ---- */
 function FaqItem({ item, index }: { item: { q: string; a: string }; index: number }) {
   const [open, setOpen] = useState(false);
@@ -526,16 +628,16 @@ function FaqItem({ item, index }: { item: { q: string; a: string }; index: numbe
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-sm transition-all duration-300 hover:border-[#4789b2]/40"
+      className="overflow-hidden rounded-2xl bg-white border border-[#ecdcc5] shadow-sm transition-all duration-300 hover:border-[#e88d34]/60"
     >
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-slate-800 transition hover:bg-slate-50"
+        className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-[#0f2942] transition hover:bg-[#fffbf5]"
       >
         <span className="text-sm md:text-base leading-snug">{item.q}</span>
         <span
-          className={`flex-shrink-0 flex h-7 w-7 items-center justify-center rounded-full bg-[#4789b2] text-white shadow-sm transition-transform duration-300 ${open ? "rotate-45" : "rotate-0"}`}
+          className={`flex-shrink-0 flex h-7 w-7 items-center justify-center rounded-full bg-[#0f2942] text-[#f6ad55] shadow-sm transition-transform duration-300 ${open ? "rotate-45" : "rotate-0"}`}
           aria-hidden
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -549,7 +651,7 @@ function FaqItem({ item, index }: { item: { q: string; a: string }; index: numbe
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
-          className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3"
+          className="px-6 pb-5 text-sm text-[#3b5268] leading-relaxed border-t border-[#f3e6d3] pt-3"
         >
           {item.a}
         </motion.div>
@@ -560,10 +662,10 @@ function FaqItem({ item, index }: { item: { q: string; a: string }; index: numbe
 
 function Faq() {
   return (
-    <section id="faq" className="relative py-20 bg-slate-50">
+    <section id="faq" className="relative py-20 bg-[#fdf6ec]">
       <SectionHeader
         eyebrow="Frequently Asked Questions"
-        title={<>Everything You Need to Know About <span className="text-[#4789b2]">Buying a Puppy</span></>}
+        title={<>Everything You Need to Know About <span className="text-[#e88d34]">Buying a Puppy</span></>}
         sub="Common questions from puppy buyers across Delhi, Gurgaon, Noida and the NCR region."
       />
       <div className="mx-auto mt-12 max-w-4xl space-y-3 px-4">
@@ -578,7 +680,7 @@ function Faq() {
         transition={{ duration: 0.6, delay: 0.4 }}
         className="mx-auto mt-12 max-w-2xl px-4 text-center"
       >
-        <p className="text-slate-600 text-sm mb-4">Still have questions? We're here 7 days a week.</p>
+        <p className="text-[#4a6278] text-sm mb-4">Still have questions? We're here 7 days a week.</p>
         <a
           href={WA}
           target="_blank"
@@ -595,7 +697,8 @@ function Faq() {
 
 function Index() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-white text-slate-800">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#fffbf5] text-[#0f2942]">
+      <ChristmasSnowfall />
       <JsonLdSchemas />
       <TopHeader />
       <Nav />
@@ -618,15 +721,20 @@ function Index() {
 
 function TopHeader() {
   return (
-    <div className="bg-[#4789b2] text-white py-2 px-4 text-xs font-semibold">
+    <div className="bg-gradient-to-r from-[#091b2d] via-[#0f2942] to-[#091b2d] text-white py-2 px-4 text-xs font-semibold border-b border-[#e88d34]/40">
       <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-        <div className="flex items-center gap-2">
-          <PawPrint className="h-3.5 w-3.5 text-[#ffc107]" />
-          <span>TRUSTED BY OVER 15,000+ FAMILIES IN DELHI NCR • CALL: <a href={`tel:${PHONE}`} className="underline text-[#ffc107] font-bold">{PHONE_DISPLAY}</a></span>
+        <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+          <Snowflake className="h-3.5 w-3.5 text-[#f6ad55] animate-pulse" />
+          <span>
+            🎅 MERRY CHRISTMAS • SANTA&apos;S SPECIAL DELIVERY IN DELHI NCR • CALL:{" "}
+            <a href={`tel:${PHONE}`} className="underline text-[#f6ad55] font-bold">
+              {PHONE_DISPLAY}
+            </a>
+          </span>
         </div>
         <div className="hidden md:flex items-center gap-4 text-xs">
           <span className="text-white/90">Delhi • Gurgaon • Noida • Faridabad • Ghaziabad</span>
-          <a href={WA} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-[#ffc107] hover:underline font-bold">
+          <a href={WA} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-[#f6ad55] hover:underline font-bold">
             <MessageCircle className="h-3.5 w-3.5" /> WhatsApp Support
           </a>
         </div>
@@ -648,35 +756,35 @@ function Nav() {
   const close = () => setMenuOpen(false);
 
   return (
-    <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-all duration-300 border-b border-slate-100 ${scrolled ? "shadow-md py-2.5" : "py-3.5"}`}>
+    <header className={`sticky top-0 z-40 bg-[#fffbf5]/95 backdrop-blur-md transition-all duration-300 border-b border-[#ecdcc5] ${scrolled ? "shadow-md py-2.5" : "py-3.5"}`}>
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex items-center justify-between">
           <a href="#top" onClick={close} className="flex items-center gap-2.5 group">
-            <img src={logoImg} alt="Puppy Palace logo" className="h-10 w-10 sm:h-11 sm:w-11 rounded-full object-cover shadow-sm ring-2 ring-[#4789b2]/30 transition-transform group-hover:scale-105" />
+            <img src={logoImg} alt="Puppy Palace logo" className="h-10 w-10 sm:h-11 sm:w-11 rounded-full object-cover shadow-sm ring-2 ring-[#e88d34]/50 transition-transform group-hover:scale-105" />
             <div className="flex flex-col">
-              <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
-                Puppy <span className="text-[#4789b2]">Palace</span>
+              <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#0f2942] leading-none">
+                Puppy <span className="text-[#e88d34]">Palace</span>
               </span>
-              <span className="text-[10px] font-bold tracking-wider uppercase text-slate-500 mt-0.5">Pet Shop Delhi NCR</span>
+              <span className="text-[10px] font-bold tracking-wider uppercase text-[#4a6278] mt-0.5">Pet Shop Delhi NCR</span>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex">
-            <a href="#top" className="hover:text-[#4789b2] transition-colors">Home</a>
-            <a href="#breeds" className="hover:text-[#4789b2] transition-colors">Puppies</a>
-            <a href="#why" className="hover:text-[#4789b2] transition-colors">Why Us</a>
-            <a href="#about" className="hover:text-[#4789b2] transition-colors">About Us</a>
-            <a href="#testimonials" className="hover:text-[#4789b2] transition-colors">Happy Families</a>
-            <a href="#faq" className="hover:text-[#4789b2] transition-colors">FAQ</a>
-            <a href="#contact" className="hover:text-[#4789b2] transition-colors">Contact</a>
+          <nav className="hidden items-center gap-7 text-sm font-semibold text-[#163a5f] md:flex">
+            <a href="#top" className="hover:text-[#e88d34] transition-colors">Home</a>
+            <a href="#breeds" className="hover:text-[#e88d34] transition-colors">Puppies</a>
+            <a href="#why" className="hover:text-[#e88d34] transition-colors">Why Us</a>
+            <a href="#about" className="hover:text-[#e88d34] transition-colors">About Us</a>
+            <a href="#testimonials" className="hover:text-[#e88d34] transition-colors">Happy Families</a>
+            <a href="#faq" className="hover:text-[#e88d34] transition-colors">FAQ</a>
+            <a href="#contact" className="hover:text-[#e88d34] transition-colors">Contact</a>
           </nav>
 
           <div className="flex items-center gap-2.5">
             <a
               href={`tel:${PHONE}`}
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#4789b2] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#376f92] hover:scale-105"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#0f2942] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#163a5f] hover:scale-105"
             >
-              <Phone className="h-4 w-4" />
+              <Phone className="h-4 w-4 text-[#f6ad55]" />
               {PHONE_DISPLAY}
             </a>
             <a
@@ -692,7 +800,7 @@ function Nav() {
             <button
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fdf3e4] text-[#0f2942] border border-[#ecdcc5] md:hidden"
             >
               {menuOpen ? (
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -712,22 +820,22 @@ function Nav() {
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-3 rounded-2xl bg-white border border-slate-200 p-5 shadow-xl md:hidden"
+            className="mt-3 rounded-2xl bg-white border border-[#ecdcc5] p-5 shadow-xl md:hidden"
           >
-            <nav className="flex flex-col gap-3.5 text-base font-semibold">
-              <a href="#top" onClick={close} className="hover:text-[#4789b2]">Home</a>
-              <a href="#breeds" onClick={close} className="hover:text-[#4789b2]">Puppies for Sale</a>
-              <a href="#why" onClick={close} className="hover:text-[#4789b2]">Why Us</a>
-              <a href="#about" onClick={close} className="hover:text-[#4789b2]">About Us</a>
-              <a href="#testimonials" onClick={close} className="hover:text-[#4789b2]">Happy Families</a>
-              <a href="#faq" onClick={close} className="hover:text-[#4789b2]">FAQ</a>
-              <a href="#contact" onClick={close} className="hover:text-[#4789b2]">Contact</a>
+            <nav className="flex flex-col gap-3.5 text-base font-semibold text-[#0f2942]">
+              <a href="#top" onClick={close} className="hover:text-[#e88d34]">Home</a>
+              <a href="#breeds" onClick={close} className="hover:text-[#e88d34]">Puppies for Sale</a>
+              <a href="#why" onClick={close} className="hover:text-[#e88d34]">Why Us</a>
+              <a href="#about" onClick={close} className="hover:text-[#e88d34]">About Us</a>
+              <a href="#testimonials" onClick={close} className="hover:text-[#e88d34]">Happy Families</a>
+              <a href="#faq" onClick={close} className="hover:text-[#e88d34]">FAQ</a>
+              <a href="#contact" onClick={close} className="hover:text-[#e88d34]">Contact</a>
               <div className="pt-2 flex flex-col gap-2">
                 <a
                   href={`tel:${PHONE}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#4789b2] px-5 py-3 text-sm font-bold text-white shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f2942] px-5 py-3 text-sm font-bold text-white shadow-sm"
                 >
-                  <Phone className="h-4 w-4" /> Call {PHONE_DISPLAY}
+                  <Phone className="h-4 w-4 text-[#f6ad55]" /> Call {PHONE_DISPLAY}
                 </a>
                 <a
                   href={WA}
@@ -748,40 +856,62 @@ function Nav() {
 
 /* ---------------- Hero (Referencing thebarkingbabies.com & User Image) ---------------- */
 
+/* ---------------- Hero (Editorial Dark Blue & Desert Sun Showcase) ---------------- */
+
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-barking-hero pt-8 pb-16 md:pt-14 md:pb-20 border-b border-slate-100">
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
-          
-          {/* Left Column: Heading & Content */}
-          <div className="lg:col-span-6 z-10">
+    <section
+      id="top"
+      className="relative overflow-hidden bg-barking-hero text-white pt-12 pb-16 md:pt-16 md:pb-24 border-b border-[#e88d34]/25"
+    >
+      <ChristmasLights />
+      {/* Subtle Architectural Grid & Festive Warm Bokeh */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #f6ad55 1px, transparent 1px), linear-gradient(to bottom, #f6ad55 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+        }}
+      />
+      <div className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-[#e88d34]/15 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-[#f6ad55]/15 blur-3xl" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
+          {/* Left Column: Editorial Typography & CTAs */}
+          <div className="lg:col-span-7">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="badge-bb-blue inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-sm mb-4"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-[#f6ad55]/40 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#fde68a] shadow-sm mb-6"
             >
-              <PawPrint className="h-3.5 w-3.5 text-[#4789b2]" />
-              BEST PUPPY PET SHOP IN DELHI NCR
+              <Sparkles className="h-3.5 w-3.5 text-[#f6ad55]" />
+              <span>🎄 Holiday Collection • Best Puppy Pet Shop in Delhi NCR</span>
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.7 }}
-              className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]"
+              className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight text-white leading-[1.08]"
             >
-              Best Puppy Pet Shop in <span className="text-[#4789b2]">Delhi NCR</span>
+              Bring Home Your{" "}
+              <span className="font-editorial italic font-bold text-[#f6ad55]">
+                Forever
+              </span>{" "}
+              Puppy This Season
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
-              className="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl"
+              className="mt-5 text-slate-200/90 text-base sm:text-lg leading-relaxed max-w-2xl"
             >
-              Looking for a trusted puppy pet shop in Delhi? Puppy Palace offers healthy puppies for sale in Delhi NCR, including popular breeds like Golden Retriever, Pug, Shih Tzu, French Bulldog, Beagle, Labrador, and more. 100% vaccinated, vet-checked with home delivery.
+              Discover 19+ ethically raised, 100% vaccinated &amp; vet-certified puppy breeds in Delhi NCR — from Golden Retrievers and Shih Tzus to Siberian Huskies and Toy Poodles, delivered safely to your doorstep.
             </motion.p>
 
             {/* Action Buttons */}
@@ -789,159 +919,148 @@ function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="mt-6 flex flex-wrap gap-3 sm:gap-3.5"
+              className="mt-8 flex flex-wrap items-center gap-3.5"
             >
               <a
                 href="#breeds"
-                className="inline-flex items-center gap-2 rounded-full bg-[#4789b2] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#376f92] hover:scale-105"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#e88d34] to-[#f6ad55] px-7 py-3.5 text-sm font-bold text-[#091b2d] shadow-lg shadow-[#e88d34]/25 transition-all hover:brightness-105 hover:scale-[1.03]"
               >
-                <PawPrint className="h-4 w-4 text-[#ffc107]" />
-                All Puppies for Sale
+                <PawPrint className="h-4 w-4" />
+                Explore 19+ Breeds
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
                 href={WA}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#20ba59] hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#25D366]/20 transition-all hover:bg-[#20ba59] hover:scale-[1.03]"
               >
                 <MessageCircle className="h-4 w-4" />
-                WhatsApp Us
+                WhatsApp Now
               </a>
               <a
                 href={`tel:${PHONE}`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#ffc107] px-6 py-3.5 text-sm font-bold text-slate-900 shadow-md transition-all hover:bg-[#ffd54f] hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/25 px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/20 hover:scale-[1.03]"
               >
-                <Phone className="h-4 w-4" />
-                Call Now
+                <Phone className="h-4 w-4 text-[#f6ad55]" />
+                {PHONE_DISPLAY}
               </a>
             </motion.div>
 
-            {/* Trust Factor Pills Grid */}
+            {/* Editorial Stats & Trust Bar */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.7 }}
-              className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.65 }}
+              className="mt-10 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4"
             >
               {trustBadges.map(({ icon: Icon, label }) => (
-                <div key={label} className="flex items-center gap-2 rounded-xl bg-white border border-slate-200/80 px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm">
-                  <Icon className="h-4 w-4 flex-shrink-0 text-[#4789b2]" />
-                  <span className="truncate">{label}</span>
+                <div
+                  key={label}
+                  className="flex items-center gap-2.5 rounded-2xl bg-white/[0.07] backdrop-blur-sm border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-slate-100"
+                >
+                  <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-[#e88d34]/20 text-[#f6ad55]">
+                    <Icon className="h-3.5 w-3.5" />
+                  </div>
+                  <span className="leading-tight">{label}</span>
                 </div>
               ))}
             </motion.div>
           </div>
 
-          {/* Right Column: Hero Visual Polaroid Collage (Matching user reference image!) */}
-          <div className="lg:col-span-6 relative">
+          {/* Right Column: Sculpted Editorial Portrait + Floating Glass Cards */}
+          <div className="lg:col-span-5 relative">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              className="relative w-full rounded-3xl overflow-hidden bg-gradient-to-b from-sky-100/60 via-amber-50/50 to-emerald-200/80 p-6 sm:p-8 min-h-[460px] sm:min-h-[520px] flex items-center justify-center border border-emerald-100 shadow-xl"
+              transition={{ duration: 0.75, ease: "easeOut" }}
+              className="relative mx-auto max-w-md lg:max-w-none"
             >
-              {/* Natural Meadow Grass & Sunlight Ambient Glow */}
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.7),transparent_70%)] pointer-events-none" />
-              <div className="absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-emerald-600/25 via-emerald-500/10 to-transparent pointer-events-none" />
+              {/* Warm Desert Sun Halo behind portrait */}
+              <div className="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-[#e88d34]/40 via-[#f6ad55]/15 to-transparent blur-xl opacity-80 pointer-events-none" />
 
-              {/* Polaroid Photo 1: Top Left - Sister & brother with fluffy Shih Tzu pup (Tilted -6deg) */}
-              <motion.div
-                initial={{ opacity: 0, y: 30, rotate: 0 }}
-                animate={{ opacity: 1, y: 0, rotate: -6 }}
-                whileHover={{ rotate: -2, scale: 1.05, zIndex: 30 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="absolute top-4 left-3 sm:left-6 w-44 sm:w-56 polaroid-card cursor-pointer z-10"
-              >
-                <div className="relative h-32 sm:h-40 overflow-hidden rounded-sm bg-slate-100">
-                  <img
-                    src={testimonial4}
-                    alt="Happy family with Shih Tzu puppy in Delhi NCR"
-                    className="h-full w-full object-cover object-top"
-                  />
-                  <div className="absolute top-1.5 right-1.5 badge-bb-gold rounded-full px-2 py-0.5 text-[9px] font-bold shadow-sm">
-                    🐾 Shih Tzu
+              {/* Main Portrait Card */}
+              <div className="relative overflow-hidden rounded-[2rem] border-2 border-[#f6ad55]/45 bg-[#163a5f] shadow-2xl">
+                <img
+                  src={heroPuppy}
+                  alt="Adorable healthy puppy at Puppy Palace Delhi NCR"
+                  className="h-[420px] sm:h-[490px] w-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#091b2d]/90 via-[#091b2d]/20 to-transparent" />
+
+                {/* Top Left Santa Claus Mascot Badge */}
+                <motion.div
+                  animate={{ rotate: [-2, 2, -2] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute top-3 left-3 rounded-2xl bg-[#091b2d]/80 backdrop-blur-md border border-[#ef4444]/50 px-2.5 py-1.5 flex items-center gap-2 shadow-lg"
+                >
+                  <SantaClausIllustration className="h-10 w-10 flex-shrink-0" />
+                  <div className="pr-1">
+                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#f6ad55]">
+                      Santa&apos;s Pick
+                    </div>
+                    <div className="text-[11px] font-bold text-white leading-tight">
+                      Christmas Gift 🎁
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Top Floating Rating Pill */}
+                <motion.div
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute top-4 right-4 rounded-full bg-[#091b2d]/80 backdrop-blur-md border border-[#f6ad55]/40 px-3.5 py-1.5 flex items-center gap-1.5 text-xs font-bold text-white shadow-lg"
+                >
+                  <Star className="h-3.5 w-3.5 fill-[#f6ad55] text-[#f6ad55]" />
+                  <span>4.9 / 5</span>
+                  <span className="text-white/40">•</span>
+                  <span className="text-[#fde68a]">15,000+ Homes</span>
+                </motion.div>
+
+                {/* Bottom Glassmorphic Spotlight Overlay */}
+                <div className="absolute bottom-4 inset-x-4 rounded-2xl bg-[#091b2d]/80 backdrop-blur-md border border-white/15 p-4 shadow-xl">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#f6ad55]">
+                        <Gift className="h-3.5 w-3.5" />
+                        <span>Christmas Ready Puppies</span>
+                      </div>
+                      <p className="mt-1 text-sm font-bold text-white">
+                        Vet-Checked • Vaccinated • KCI Lineage
+                      </p>
+                      <p className="text-xs text-slate-300 mt-0.5">
+                        Same-day home delivery in Delhi, Gurgaon &amp; Noida
+                      </p>
+                    </div>
+                    <a
+                      href={WA}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="Chat on WhatsApp"
+                      className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-md transition hover:scale-105 hover:bg-[#20ba59]"
+                    >
+                      <MessageCircle className="h-5 w-5" />
+                    </a>
                   </div>
                 </div>
-                <div className="mt-2 text-center text-[11px] font-bold text-slate-700 tracking-tight">
-                  Happy Kids with Puppy ❤️
-                </div>
-              </motion.div>
-
-              {/* Polaroid Photo 2: Top Right - Youth group with cute puppy (Tilted +4deg) */}
-              <motion.div
-                initial={{ opacity: 0, y: 30, rotate: 0 }}
-                animate={{ opacity: 1, y: 0, rotate: 5 }}
-                whileHover={{ rotate: 1, scale: 1.05, zIndex: 30 }}
-                transition={{ duration: 0.6, delay: 0.35 }}
-                className="absolute top-6 right-3 sm:right-6 w-48 sm:w-60 polaroid-card cursor-pointer z-10"
-              >
-                <div className="relative h-36 sm:h-44 overflow-hidden rounded-sm bg-slate-100">
-                  <img
-                    src={testimonial1}
-                    alt="Happy young pet parents with white puppy in Gurgaon"
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute top-1.5 right-1.5 badge-bb-blue rounded-full px-2 py-0.5 text-[9px] font-bold shadow-sm bg-white/90">
-                    ✨ Delhi NCR
-                  </div>
-                </div>
-                <div className="mt-2 text-center text-[11px] font-bold text-slate-700 tracking-tight">
-                  Loving Family in Delhi 🏡
-                </div>
-              </motion.div>
-
-              {/* Polaroid Photo 3: Bottom Center - Pet parent with two puppies (Tilted -2deg) */}
-              <motion.div
-                initial={{ opacity: 0, y: 40, rotate: 0 }}
-                animate={{ opacity: 1, y: 0, rotate: -2 }}
-                whileHover={{ rotate: 0, scale: 1.06, zIndex: 30 }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                className="absolute bottom-5 left-1/2 -translate-x-1/2 w-52 sm:w-64 polaroid-card cursor-pointer z-20"
-              >
-                <div className="relative h-36 sm:h-48 overflow-hidden rounded-sm bg-slate-100">
-                  <img
-                    src={testimonial5}
-                    alt="Pet parent holding healthy puppies"
-                    className="h-full w-full object-cover object-top"
-                  />
-                  <div className="absolute top-1.5 left-1.5 bg-[#4789b2] text-white rounded-full px-2 py-0.5 text-[9px] font-bold shadow-sm">
-                    🏆 Verified Home
-                  </div>
-                </div>
-                <div className="mt-2 text-center text-[11px] font-bold text-slate-700 tracking-tight">
-                  Two Adorable Pups Delivered 🐾
-                </div>
-              </motion.div>
-
-              {/* Floating verified 4.9 rating badge */}
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-2 left-1/2 -translate-x-1/2 z-30 rounded-full bg-white/95 backdrop-blur-md px-4 py-1.5 shadow-lg border border-slate-200/80 flex items-center gap-1.5 text-xs font-bold text-slate-800"
-              >
-                <Star className="h-4 w-4 fill-[#ffc107] text-[#ffc107]" />
-                <span>4.9 / 5 Rating</span>
-                <span className="text-slate-400">•</span>
-                <span className="text-[#4789b2]">15,000+ Happy Homes</span>
-              </motion.div>
+              </div>
             </motion.div>
           </div>
-
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- Breeds (The Barking Babies Featured Puppies Grid) ---------------- */
+/* ---------------- Breeds (Featured Puppies Grid) ---------------- */
 
 function Breeds() {
   return (
-    <section id="breeds" className="py-16 md:py-24 bg-slate-50">
+    <section id="breeds" className="py-16 md:py-24 bg-[#fdf6ec]">
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeader
-          eyebrow="Puppies for Sale in Delhi NCR"
-          title={<>Featured <span className="text-[#4789b2]">Puppies for Sale</span></>}
+          eyebrow="🎄 Holiday Puppies for Sale in Delhi NCR"
+          title={<>Featured <span className="text-[#e88d34]">Puppies for Sale</span></>}
           sub="19+ premium breeds for sale in Delhi NCR — Golden Retriever, Shih Tzu, Labrador, Husky, French Bulldog, Beagle & more. Healthy, vaccinated & safe home delivery."
         />
 
@@ -951,13 +1070,22 @@ function Breeds() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
           <a
             href={`tel:${PHONE}`}
-            className="inline-flex items-center gap-2 rounded-full bg-[#4789b2] px-8 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#376f92] hover:scale-105 transition"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0f2942] px-8 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#163a5f] hover:scale-105 transition"
           >
-            <Phone className="h-4 w-4 text-[#ffc107]" />
+            <Phone className="h-4 w-4 text-[#f6ad55]" />
             Looking for Another Breed? Call Us Now
+          </a>
+          <a
+            href={WA}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-8 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#20ba59] hover:scale-105 transition"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Us Now
           </a>
         </div>
       </div>
@@ -965,8 +1093,10 @@ function Breeds() {
   );
 }
 
-/* Featured Puppy Box in The Barking Babies Layout */
+/* Featured Puppy Box */
 function FeaturedPuppyCard({ breed, index }: { breed: (typeof breeds)[number]; index: number }) {
+  const breedWaUrl = getBreedWhatsAppUrl(breed.name);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -974,10 +1104,10 @@ function FeaturedPuppyCard({ breed, index }: { breed: (typeof breeds)[number]; i
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: (index % 4) * 0.05 }}
       whileHover={{ y: -6 }}
-      className="group relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-sm transition-all duration-300 hover:shadow-xl hover:border-[#4789b2]/50 flex flex-col"
+      className="group relative overflow-hidden rounded-3xl card-luxury transition-all duration-300 hover:shadow-2xl hover:border-[#e88d34] flex flex-col"
     >
       {/* Image container */}
-      <div className="relative h-40 sm:h-52 overflow-hidden bg-slate-100">
+      <div className="relative h-44 sm:h-56 overflow-hidden bg-[#faf0e1]">
         <img
           src={breed.img}
           alt={`${breed.name} puppy available in Delhi NCR`}
@@ -989,23 +1119,33 @@ function FeaturedPuppyCard({ breed, index }: { breed: (typeof breeds)[number]; i
             (e.currentTarget as HTMLImageElement).src = heroPuppy;
           }}
         />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#091b2d]/30 to-transparent" />
 
-        {/* The Barking Babies style "User Choice / Available" badge */}
-        <div className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-md bg-[#4789b2] text-white px-2 py-0.5 text-[10px] font-bold shadow-sm">
-          <Award className="h-3 w-3 text-[#ffc107]" />
+        {/* Top Breed badge */}
+        <div className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-full bg-[#0f2942]/90 backdrop-blur-sm text-white px-2.5 py-0.5 text-[10px] font-bold shadow-sm">
+          <Award className="h-3 w-3 text-[#f6ad55]" />
           <span>Top Breed</span>
         </div>
 
-        <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-md bg-white/90 text-slate-800 px-2 py-0.5 text-[10px] font-bold shadow-sm backdrop-blur-sm">
+        <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-white/95 text-[#0f2942] px-2.5 py-0.5 text-[10px] font-bold shadow-sm backdrop-blur-sm">
           <CheckCircle2 className="h-3 w-3 text-[#25D366]" />
           <span>Available</span>
         </div>
 
-        {/* Hover Quick Action Button */}
-        <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3">
+        {/* Hover Quick Action Buttons */}
+        <div className="absolute inset-0 bg-[#0f2942]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 p-3">
+          <a
+            href={breedWaUrl}
+            target="_blank"
+            rel="noopener"
+            className="w-full max-w-[160px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#25D366] text-white font-bold py-2 text-xs shadow-md hover:bg-[#20ba59] transition"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            WhatsApp Now
+          </a>
           <a
             href={`tel:${PHONE}`}
-            className="w-full max-w-[150px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#ffc107] text-slate-900 font-bold py-2.5 text-xs shadow-md hover:bg-[#ffd54f] transition"
+            className="w-full max-w-[160px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#e88d34] text-white font-bold py-2 text-xs shadow-md hover:bg-[#d97b22] transition"
           >
             <Phone className="h-3.5 w-3.5" />
             Call Now
@@ -1016,20 +1156,28 @@ function FeaturedPuppyCard({ breed, index }: { breed: (typeof breeds)[number]; i
       {/* Info content */}
       <div className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between">
         <div>
-          <h3 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-snug group-hover:text-[#4789b2] transition-colors">
+          <h3 className="font-display text-base sm:text-lg font-bold text-[#0f2942] leading-snug group-hover:text-[#e88d34] transition-colors">
             {breed.name}
           </h3>
-          <p className="mt-1 text-xs text-slate-500 line-clamp-2 leading-relaxed hidden xs:block">
+          <p className="mt-1 text-xs text-[#4a6278] line-clamp-2 leading-relaxed hidden xs:block">
             {breed.desc}
           </p>
         </div>
 
-        <div className="mt-3.5 pt-3 border-t border-slate-100">
+        <div className="mt-3.5 pt-3 border-t border-[#f3e6d3] flex flex-col gap-2">
+          <a
+            href={breedWaUrl}
+            target="_blank"
+            rel="noopener"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#25D366] text-white text-xs sm:text-sm font-bold py-2.5 hover:bg-[#20ba59] transition shadow-sm"
+          >
+            <MessageCircle className="h-3.5 w-3.5" /> WhatsApp Now
+          </a>
           <a
             href={`tel:${PHONE}`}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#4789b2] text-white text-xs sm:text-sm font-bold py-2.5 hover:bg-[#376f92] transition shadow-sm"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0f2942] text-white text-xs sm:text-sm font-bold py-2.5 hover:bg-[#163a5f] transition shadow-sm"
           >
-            <Phone className="h-3.5 w-3.5 text-[#ffc107]" /> Call Now
+            <Phone className="h-3.5 w-3.5 text-[#f6ad55]" /> Call Now
           </a>
         </div>
       </div>
@@ -1041,11 +1189,11 @@ function FeaturedPuppyCard({ breed, index }: { breed: (typeof breeds)[number]; i
 
 function WhyUs() {
   return (
-    <section id="why" className="py-20 bg-white">
+    <section id="why" className="py-20 bg-[#fffbf5]">
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeader
           eyebrow="Why Choose Us"
-          title={<>Why Buy From <span className="text-[#4789b2]">Puppy Palace</span> Delhi NCR?</>}
+          title={<>Why Buy From <span className="text-[#e88d34]">Puppy Palace</span> Delhi NCR?</>}
           sub="Every puppy for sale in Delhi NCR is vet-checked, vaccinated & dewormed. KCI registered breeders. Safe home delivery across Delhi, Gurgaon & Noida."
         />
 
@@ -1057,13 +1205,14 @@ function WhyUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="group relative rounded-2xl bg-slate-50 border border-slate-200/80 p-6 transition-all duration-300 hover:border-[#4789b2]/50 hover:shadow-lg hover:bg-white"
+              whileHover={{ y: -4 }}
+              className="group relative rounded-3xl bg-[#fdf6ec]/75 border border-[#ecdcc5] p-7 transition-all duration-300 hover:border-[#e88d34] hover:shadow-xl hover:bg-white"
             >
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#4789b2] text-white shadow-sm transition-transform group-hover:scale-110">
-                <Icon className="h-6 w-6 text-[#ffc107]" />
+              <div className="mb-5 inline-flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0f2942] to-[#163a5f] text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:shadow-[#e88d34]/20">
+                <Icon className="h-6 w-6 text-[#f6ad55]" />
               </div>
-              <h3 className="font-display text-lg font-bold text-slate-900">{title}</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
+              <h3 className="font-display text-lg font-bold text-[#0f2942] group-hover:text-[#e88d34] transition-colors">{title}</h3>
+              <p className="mt-2 text-sm text-[#4a6278] leading-relaxed">{desc}</p>
             </motion.div>
           ))}
         </div>
@@ -1076,7 +1225,7 @@ function WhyUs() {
 
 function About() {
   return (
-    <section id="about" className="py-20 bg-slate-50">
+    <section id="about" className="py-20 bg-[#fdf6ec]">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 lg:grid-cols-2">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -1085,7 +1234,8 @@ function About() {
           transition={{ duration: 0.6 }}
           className="relative"
         >
-          <div className="overflow-hidden rounded-3xl bg-white p-3 shadow-xl border border-slate-200/80">
+          <div className="absolute -inset-3 -rotate-2 rounded-[2rem] bg-gradient-to-br from-[#e88d34]/20 via-[#f6ad55]/10 to-[#0f2942]/10 pointer-events-none" />
+          <div className="relative overflow-hidden rounded-3xl bg-white p-3 shadow-xl border border-[#ecdcc5]">
             <img
               src={aboutImg}
               alt="Puppy Palace — ethically raised puppies for sale in Delhi NCR, happy families with their new puppies"
@@ -1095,7 +1245,7 @@ function About() {
               className="h-[420px] w-full rounded-2xl object-cover"
             />
           </div>
-          <div className="absolute -bottom-4 right-4 rounded-xl bg-white border border-slate-200/80 px-4 py-3 shadow-xl flex items-center gap-2 text-sm font-bold text-slate-900">
+          <div className="absolute -bottom-4 right-4 rounded-2xl bg-white/95 backdrop-blur-md border border-[#ecdcc5] px-4 py-3 shadow-xl flex items-center gap-2 text-sm font-bold text-[#0f2942]">
             <CheckCircle2 className="h-5 w-5 text-[#25D366]" />
             <span>Ethical Breeders Only</span>
           </div>
@@ -1107,29 +1257,29 @@ function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="text-xs font-bold uppercase tracking-widest text-[#4789b2]">About Us</span>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            Welcome to <span className="text-[#4789b2]">Puppy Palace</span> Delhi NCR
+          <span className="text-xs font-bold uppercase tracking-widest text-[#e88d34]">About Us</span>
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#0f2942] leading-tight">
+            Welcome to <span className="text-[#e88d34]">Puppy Palace</span> Delhi NCR
           </h2>
-          <p className="mt-4 text-slate-600 text-base leading-relaxed">
+          <p className="mt-4 text-[#3b5268] text-base leading-relaxed">
             Puppy Palace is Delhi NCR's premier destination for families looking to adopt or buy healthy, playful puppies. We connect pet lovers with ethical, certified breeders who raise their litters with attentive care, nutrition, and early socialization.
           </p>
-          <p className="mt-3 text-slate-600 text-base leading-relaxed">
+          <p className="mt-3 text-[#3b5268] text-base leading-relaxed">
             With safe hand-delivery across Delhi, Gurgaon, Noida, Ghaziabad, and Faridabad, we ensure your new puppy arrives happy, vaccinated, and ready to become a treasured family member.
           </p>
 
           <div className="mt-8 grid grid-cols-3 gap-4">
-            <div className="rounded-xl bg-white border border-slate-200/80 p-4 text-center shadow-sm">
-              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#4789b2]">15,000+</div>
-              <div className="text-xs font-semibold text-slate-500 mt-1">Happy Families</div>
+            <div className="rounded-xl bg-white border border-[#ecdcc5] p-4 text-center shadow-sm">
+              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0f2942]">15,000+</div>
+              <div className="text-xs font-semibold text-[#4a6278] mt-1">Happy Families</div>
             </div>
-            <div className="rounded-xl bg-white border border-slate-200/80 p-4 text-center shadow-sm">
-              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#4789b2]">19+</div>
-              <div className="text-xs font-semibold text-slate-500 mt-1">Dog Breeds</div>
+            <div className="rounded-xl bg-white border border-[#ecdcc5] p-4 text-center shadow-sm">
+              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#e88d34]">19+</div>
+              <div className="text-xs font-semibold text-[#4a6278] mt-1">Dog Breeds</div>
             </div>
-            <div className="rounded-xl bg-white border border-slate-200/80 p-4 text-center shadow-sm">
-              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#4789b2]">100%</div>
-              <div className="text-xs font-semibold text-slate-500 mt-1">Health Certified</div>
+            <div className="rounded-xl bg-white border border-[#ecdcc5] p-4 text-center shadow-sm">
+              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0f2942]">100%</div>
+              <div className="text-xs font-semibold text-[#4a6278] mt-1">Health Certified</div>
             </div>
           </div>
         </motion.div>
@@ -1158,11 +1308,11 @@ function Testimonials() {
   const t = testimonials[current];
 
   return (
-    <section id="testimonials" className="py-20 bg-white overflow-hidden">
+    <section id="testimonials" className="py-20 bg-[#fffbf5] overflow-hidden">
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeader
           eyebrow="Client Stories"
-          title={<>Loved by Over <span className="text-[#4789b2]">15,000+ Pet Parents</span></>}
+          title={<>Loved by Over <span className="text-[#e88d34]">15,000+ Pet Parents</span></>}
           sub="Real stories from real homes across Delhi, Gurgaon, Noida, and NCR."
         />
 
@@ -1172,34 +1322,34 @@ function Testimonials() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4 }}
-            className="flex flex-col md:flex-row overflow-hidden rounded-3xl bg-slate-50 border border-slate-200/80 shadow-lg"
+            className="flex flex-col md:flex-row overflow-hidden rounded-3xl bg-[#fdf6ec] border border-[#ecdcc5] shadow-lg"
           >
-            <div className="md:w-5/12 h-64 md:h-auto relative overflow-hidden bg-slate-200">
+            <div className="md:w-5/12 h-64 md:h-auto relative overflow-hidden bg-[#faf0e1]">
               <img
                 src={t.img}
                 alt={`${t.name} with puppy`}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute top-3 left-3 bg-[#4789b2] text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+              <div className="absolute top-3 left-3 bg-[#0f2942] text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
                 🐾 {t.puppy}
               </div>
             </div>
             <div className="md:w-7/12 p-6 sm:p-8 flex flex-col justify-center">
               <div className="flex gap-1 mb-3">
                 {Array.from({ length: t.rating }).map((_, s) => (
-                  <Star key={s} className="h-5 w-5 fill-[#ffc107] text-[#ffc107]" />
+                  <Star key={s} className="h-5 w-5 fill-[#e88d34] text-[#e88d34]" />
                 ))}
               </div>
-              <p className="text-slate-700 text-base italic leading-relaxed mb-6">
+              <p className="text-[#163a5f] text-base italic leading-relaxed mb-6">
                 &ldquo;{t.text}&rdquo;
               </p>
-              <div className="flex items-center gap-3 pt-4 border-t border-slate-200">
-                <div className="h-10 w-10 rounded-full bg-[#4789b2] text-white flex items-center justify-center font-bold text-sm">
+              <div className="flex items-center gap-3 pt-4 border-t border-[#ecdcc5]">
+                <div className="h-10 w-10 rounded-full bg-[#0f2942] text-[#f6ad55] flex items-center justify-center font-bold text-sm">
                   {t.name.charAt(0)}
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900 text-sm">{t.name}</div>
-                  <div className="text-xs text-slate-500">📍 {t.city}</div>
+                  <div className="font-bold text-[#0f2942] text-sm">{t.name}</div>
+                  <div className="text-xs text-[#4a6278]">📍 {t.city}</div>
                 </div>
               </div>
             </div>
@@ -1210,7 +1360,7 @@ function Testimonials() {
             <button
               onClick={prev}
               aria-label="Previous"
-              className="h-10 w-10 rounded-full bg-slate-100 hover:bg-[#4789b2] hover:text-white transition flex items-center justify-center text-slate-700 font-bold"
+              className="h-10 w-10 rounded-full bg-[#fdf6ec] border border-[#ecdcc5] hover:bg-[#0f2942] hover:text-white transition flex items-center justify-center text-[#0f2942] font-bold"
             >
               ‹
             </button>
@@ -1219,14 +1369,14 @@ function Testimonials() {
                 <button
                   key={idx}
                   onClick={() => setCurrent(idx)}
-                  className={`h-2.5 rounded-full transition-all ${idx === current ? "w-7 bg-[#4789b2]" : "w-2.5 bg-slate-300"}`}
+                  className={`h-2.5 rounded-full transition-all ${idx === current ? "w-7 bg-[#e88d34]" : "w-2.5 bg-[#d9c3a3]"}`}
                 />
               ))}
             </div>
             <button
               onClick={next}
               aria-label="Next"
-              className="h-10 w-10 rounded-full bg-slate-100 hover:bg-[#4789b2] hover:text-white transition flex items-center justify-center text-slate-700 font-bold"
+              className="h-10 w-10 rounded-full bg-[#fdf6ec] border border-[#ecdcc5] hover:bg-[#0f2942] hover:text-white transition flex items-center justify-center text-[#0f2942] font-bold"
             >
               ›
             </button>
@@ -1237,23 +1387,35 @@ function Testimonials() {
   );
 }
 
-/* ---------------- The Barking Babies Signature CTA Box ---------------- */
+/* ---------------- Signature CTA Box ---------------- */
 
 function CtaBanner() {
   return (
-    <section className="py-14 bg-white">
+    <section className="py-14 bg-[#fffbf5]">
       <div className="mx-auto max-w-6xl px-4">
-        <div className="rounded-3xl bg-[#3f556d] p-8 sm:p-12 text-center text-white shadow-2xl relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-br from-[#0f2942] via-[#163a5f] to-[#091b2d] p-8 sm:p-12 text-center text-white shadow-2xl relative overflow-hidden border border-[#e88d34]/40">
+          <ChristmasLights />
+          {/* Subtle Desert Sun glow + Christmas lights */}
+          <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#e88d34]/20 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#ef4444]/15 blur-3xl pointer-events-none" />
+
           <div className="relative z-10 max-w-3xl mx-auto">
+            <div className="flex justify-center mb-3">
+              <SantaClausIllustration className="h-20 w-20 drop-shadow-lg" />
+            </div>
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#dc2626]/25 border border-[#f6ad55]/50 px-4 py-1 text-xs font-bold text-[#fde68a] mb-4">
+              <Snowflake className="h-3.5 w-3.5" />
+              <span>🎅 Ho Ho Ho! Santa&apos;s Special Christmas Puppy Delivery</span>
+            </div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-              Ready to Welcome Your New Puppy Home?
+              Make This <span className="font-editorial italic text-[#f6ad55]">Christmas</span> Unforgettable
             </h2>
             <p className="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed">
-              We hand-deliver healthy, vaccinated, ethically raised puppies across Delhi, Gurgaon, Noida, Faridabad & Ghaziabad. Contact our experts today for available puppies and instant home delivery!
+              We hand-deliver healthy, vaccinated, ethically raised puppies across Delhi, Gurgaon, Noida, Faridabad & Ghaziabad. Contact our experts today for available puppies and instant festive home delivery!
             </p>
 
             <div className="mt-6 text-xl sm:text-2xl font-bold text-white">
-              Call us: <a href={`tel:${PHONE}`} className="text-[#ffc107] hover:underline">{PHONE_DISPLAY}</a>
+              Call us: <a href={`tel:${PHONE}`} className="text-[#f6ad55] hover:underline">{PHONE_DISPLAY}</a>
             </div>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -1268,7 +1430,7 @@ function CtaBanner() {
               </a>
               <a
                 href={`tel:${PHONE}`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#ffc107] px-8 py-3.5 text-base font-bold text-slate-900 shadow-lg hover:bg-[#ffd54f] transition hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full bg-[#e88d34] px-8 py-3.5 text-base font-bold text-white shadow-lg hover:bg-[#d97b22] transition hover:scale-105"
               >
                 <Phone className="h-5 w-5" />
                 Call +91 95555 44416
@@ -1286,59 +1448,59 @@ function CtaBanner() {
 function Contact() {
   const [sent, setSent] = useState(false);
   return (
-    <section id="contact" className="py-20 bg-slate-50">
+    <section id="contact" className="py-20 bg-[#fdf6ec]">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 lg:grid-cols-2">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#4789b2]">Contact Puppy Palace</span>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            Get in Touch with Our <span className="text-[#4789b2]">Puppy Experts</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#e88d34]">Contact Puppy Palace</span>
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#0f2942] leading-tight">
+            Get in Touch with Our <span className="text-[#e88d34]">Puppy Experts</span>
           </h2>
-          <p className="mt-4 text-slate-600 leading-relaxed">
+          <p className="mt-4 text-[#3b5268] leading-relaxed">
             Looking to buy a puppy or dog for sale in Delhi NCR? Call or WhatsApp us for breed availability, price & same-day home delivery.
           </p>
 
           <div className="mt-8 space-y-3.5">
             <a
               href={`tel:${PHONE}`}
-              className="flex items-center justify-between rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm transition hover:border-[#4789b2] hover:shadow-md"
+              className="flex items-center justify-between rounded-2xl bg-white border border-[#ecdcc5] p-4 sm:p-5 shadow-sm transition hover:border-[#0f2942] hover:shadow-md"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#4789b2] text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0f2942] text-[#f6ad55]">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Direct Phone</div>
-                  <div className="font-display text-base sm:text-lg font-bold text-slate-900">{PHONE_DISPLAY}</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#4a6278]">Direct Phone</div>
+                  <div className="font-display text-base sm:text-lg font-bold text-[#0f2942]">{PHONE_DISPLAY}</div>
                 </div>
               </div>
-              <span className="text-xs font-bold text-[#4789b2]">Tap to call →</span>
+              <span className="text-xs font-bold text-[#0f2942]">Tap to call →</span>
             </a>
 
             <a
               href={WA}
               target="_blank"
               rel="noopener"
-              className="flex items-center justify-between rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm transition hover:border-[#25D366] hover:shadow-md"
+              className="flex items-center justify-between rounded-2xl bg-white border border-[#ecdcc5] p-4 sm:p-5 shadow-sm transition hover:border-[#25D366] hover:shadow-md"
             >
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#25D366] text-white">
                   <MessageCircle className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400">WhatsApp</div>
-                  <div className="font-display text-base sm:text-lg font-bold text-slate-900">Instant Chat (24/7)</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#4a6278]">WhatsApp</div>
+                  <div className="font-display text-base sm:text-lg font-bold text-[#0f2942]">Instant Chat (24/7)</div>
                 </div>
               </div>
               <span className="text-xs font-bold text-[#25D366]">Open WhatsApp →</span>
             </a>
 
-            <div className="flex items-center gap-4 rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
-                <MapPin className="h-5 w-5 text-[#4789b2]" />
+            <div className="flex items-center gap-4 rounded-2xl bg-white border border-[#ecdcc5] p-4 sm:p-5">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fdf6ec] text-[#e88d34]">
+                <MapPin className="h-5 w-5 text-[#e88d34]" />
               </div>
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Location</div>
-                <div className="font-semibold text-slate-800 text-sm">Dwarka, Sector 12, Delhi NCR</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-[#4a6278]">Location</div>
+                <div className="font-semibold text-[#0f2942] text-sm">Dwarka, Sector 12, Delhi NCR</div>
               </div>
             </div>
           </div>
@@ -1375,9 +1537,9 @@ function Contact() {
               setSent(false);
             }, 800);
           }}
-          className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-lg space-y-4"
+          className="rounded-3xl bg-white border border-[#ecdcc5] p-6 sm:p-8 shadow-lg space-y-4"
         >
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900">Send an Enquiry</h3>
+          <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0f2942]">Send an Enquiry</h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Your Name" type="text" name="name" placeholder="Aarav Sharma" required />
             <Field label="Phone Number" type="tel" name="phone" placeholder="+91 ..." required />
@@ -1385,14 +1547,14 @@ function Contact() {
           <Field label="Email Address" type="email" name="email" placeholder="you@email.com" />
           <Field label="Preferred Breed" type="text" name="breed" placeholder="e.g. Golden Retriever, Shih Tzu" />
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500">
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#4a6278]">
               Message
             </label>
             <textarea
               name="message"
               rows={3}
               placeholder="Tell us what kind of puppy you're looking for..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#4789b2] focus:bg-white"
+              className="w-full rounded-xl border border-[#ecdcc5] bg-[#fffbf5] px-4 py-3 text-sm text-[#0f2942] outline-none transition focus:border-[#e88d34] focus:bg-white"
             />
           </div>
           <button
@@ -1419,12 +1581,12 @@ function Contact() {
 function Field({ label, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500">
+      <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#4a6278]">
         {label}
       </label>
       <input
         {...props}
-        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#4789b2] focus:bg-white"
+        className="w-full rounded-xl border border-[#ecdcc5] bg-[#fffbf5] px-4 py-2.5 text-sm text-[#0f2942] outline-none transition focus:border-[#e88d34] focus:bg-white"
       />
     </div>
   );
@@ -1449,9 +1611,11 @@ function SectionHeader({
       transition={{ duration: 0.5 }}
       className="mx-auto max-w-3xl px-4 text-center"
     >
-      <span className="text-xs font-bold uppercase tracking-widest text-[#4789b2]">{eyebrow}</span>
-      <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">{title}</h2>
-      <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">{sub}</p>
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fef0db] border border-[#f6ad55]/45 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-[#c96f1b]">
+        {eyebrow}
+      </span>
+      <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-[#0f2942] leading-tight">{title}</h2>
+      <p className="mt-3 text-[#4a6278] text-sm sm:text-base leading-relaxed">{sub}</p>
     </motion.div>
   );
 }
@@ -1460,18 +1624,18 @@ function SectionHeader({
 
 function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+    <footer className="bg-[#091b2d] text-slate-300 pt-16 pb-8 border-t border-[#e88d34]/25">
       <div className="mx-auto max-w-7xl px-4 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
-            <img src={logoImg} alt="Puppy Palace logo" className="h-10 w-10 rounded-full object-cover ring-2 ring-[#4789b2]" />
-            <span className="font-display text-xl font-extrabold text-white">Puppy <span className="text-[#4789b2]">Palace</span></span>
+            <img src={logoImg} alt="Puppy Palace logo" className="h-10 w-10 rounded-full object-cover ring-2 ring-[#e88d34]" />
+            <span className="font-display text-xl font-extrabold text-white">Puppy <span className="text-[#e88d34]">Palace</span></span>
           </div>
-          <p className="mt-4 text-sm text-slate-400 max-w-md leading-relaxed">
-            Delhi NCR's trusted puppy boutique. Healthy, vaccinated puppies with safe home delivery in Delhi, Gurgaon, Noida, Faridabad, and Ghaziabad.
+          <p className="mt-4 text-sm text-slate-300/80 max-w-md leading-relaxed">
+            Delhi NCR's trusted puppy boutique. Healthy, vaccinated puppies with safe home delivery in Delhi, Gurgaon, Noida, Faridabad, and Ghaziabad. 🎄 Wishing you a pawsome holiday season!
           </p>
           <div className="mt-6 flex flex-wrap gap-2.5">
-            <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 rounded-full bg-[#4789b2] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#376f92]">
+            <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 rounded-full bg-[#e88d34] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#d97b22]">
               <Phone className="h-3.5 w-3.5" /> {PHONE_DISPLAY}
             </a>
             <a href={WA} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#20ba59]">
@@ -1482,28 +1646,28 @@ function Footer() {
 
         <div>
           <h4 className="text-white font-bold text-sm mb-4">Quick Links</h4>
-          <ul className="space-y-2 text-sm text-slate-400">
-            <li><a href="#top" className="hover:text-white transition">Home</a></li>
-            <li><a href="#breeds" className="hover:text-white transition">Puppies for Sale</a></li>
-            <li><a href="#why" className="hover:text-white transition">Why Choose Us</a></li>
-            <li><a href="#about" className="hover:text-white transition">About Us</a></li>
-            <li><a href="#testimonials" className="hover:text-white transition">Happy Clients</a></li>
-            <li><a href="#faq" className="hover:text-white transition">FAQ</a></li>
-            <li><a href="#contact" className="hover:text-white transition">Contact Us</a></li>
+          <ul className="space-y-2 text-sm text-slate-300/80">
+            <li><a href="#top" className="hover:text-[#f6ad55] transition">Home</a></li>
+            <li><a href="#breeds" className="hover:text-[#f6ad55] transition">Puppies for Sale</a></li>
+            <li><a href="#why" className="hover:text-[#f6ad55] transition">Why Choose Us</a></li>
+            <li><a href="#about" className="hover:text-[#f6ad55] transition">About Us</a></li>
+            <li><a href="#testimonials" className="hover:text-[#f6ad55] transition">Happy Clients</a></li>
+            <li><a href="#faq" className="hover:text-[#f6ad55] transition">FAQ</a></li>
+            <li><a href="#contact" className="hover:text-[#f6ad55] transition">Contact Us</a></li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-white font-bold text-sm mb-4">Popular Breeds</h4>
-          <ul className="space-y-2 text-sm text-slate-400">
+          <ul className="space-y-2 text-sm text-slate-300/80">
             {["Golden Retriever", "Shih Tzu", "Labrador", "Siberian Husky", "Beagle", "Pug", "French Bulldog", "Cocker Spaniel"].map((b) => (
-              <li key={b}><a href="#breeds" className="hover:text-white transition">{b} in Delhi</a></li>
+              <li key={b}><a href="#breeds" className="hover:text-[#f6ad55] transition">{b} in Delhi</a></li>
             ))}
           </ul>
         </div>
       </div>
 
-      <div className="mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+      <div className="mt-12 pt-6 border-t border-white/10 text-center text-xs text-slate-400">
         © {new Date().getFullYear()} Puppy Palace Delhi NCR. All rights reserved. Vaccinated puppies & safe doorstep delivery across Delhi NCR.
       </div>
     </footer>
@@ -1536,7 +1700,7 @@ function FloatingActions() {
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ delay: 1, type: "spring" }}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ffc107] text-slate-900 shadow-xl sm:h-14 sm:w-14 hover:scale-110 transition"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e88d34] text-white shadow-xl sm:h-14 sm:w-14 hover:scale-110 transition"
       >
         <Phone className="h-5 w-5 sm:h-6 sm:w-6" />
       </motion.a>
@@ -1558,7 +1722,7 @@ function BackToTop() {
       animate={{ opacity: 1, y: 0 }}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
-      className="fixed bottom-6 left-6 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-white border border-slate-200 text-slate-700 shadow-lg transition hover:scale-110 hover:bg-[#4789b2] hover:text-white cursor-pointer"
+      className="fixed bottom-6 left-6 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-white border border-[#ecdcc5] text-[#0f2942] shadow-lg transition hover:scale-110 hover:bg-[#0f2942] hover:text-white cursor-pointer"
     >
       <ArrowUp className="h-5 w-5" />
     </motion.button>

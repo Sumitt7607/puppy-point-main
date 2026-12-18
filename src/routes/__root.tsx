@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "geo.placename", content: "Delhi NCR, India" },
       { name: "geo.position", content: "28.6139;77.2090" },
       { name: "ICBM", content: "28.6139, 77.2090" },
-      { name: "theme-color", content: "#4789b2" },
+      { name: "theme-color", content: "#0F2942" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
